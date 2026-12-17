@@ -1,0 +1,10 @@
+.venv/
+.testnet_keys.json
+.wheel_audit/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.DS_Store
