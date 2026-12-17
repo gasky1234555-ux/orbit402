@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orbit402 — Dual-Protocol Agentic Payments Explorer (Stellar Testnet)</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #131a2e; --border: #253052;
+      --text: #e6ecff; --muted: #8b98be; --accent: #56ccf2;
+      --ok: #2ecc71; --warn: #f1c40f; --danger: #ff5c77; --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    header {
+      padding: 20px 28px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      background: linear-gradient(90deg, #0e1630, #161d38);
+    }
+    h1 { margin: 0; font-size: 20px; letter-spacing: 0.4px; }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: rgba(86, 204, 242, 0.14); color: var(--accent); border: 1px solid rgba(86, 204, 242, 0.35);
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 22px 24px 48px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .val { font-size: 24px; font-weight: 700; margin-top: 6px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; word-break: break-all; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    .pill { padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .pill-ok { background: rgba(46, 204, 113, 0.16); color: var(--ok); }
+    .pill-voucher { background: rgba(167, 139, 250, 0.18); color: var(--purple); }
+    .pill-block { background: rgba(255, 92, 119, 0.18); color: var(--danger); }
+    .pill-open { background: rgba(241, 196, 15, 0.18); color: var(--warn); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .section-title { margin: 22px 0 10px; font-size: 15px; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Orbit402 <span class="badge">x402 + MPP · Stellar Soroban SAC</span></h1>
+      <div style="color: var(--muted); font-size: 13px; margin-top: 4px;">
+        Gas-Sponsored Soroban AuthEntry Facilitator · SEP-41 Session Metering · Agent Policy Guard
+      </div>
+    </div>
+    <div id="netBadge" class="badge">Connecting to Stellar Testnet...</div>
+  </header>
+  <div class="container">
+    <div class="grid">
+      <div class="card"><div class="label">Latest Testnet Ledger</div><div class="val" id="latestLedger">—</div></div>
+      <div class="card"><div class="label">On-Chain Settlements</div><div class="val" id="mSettled">0</div></div>
+      <div class="card"><div class="label">Off-Chain Session Vouchers</div><div class="val" id="mVouchers">0</div></div>
+      <div class="card"><div class="label">Policy Guard Blocks</div><div class="val" id="mBlocks" style="color:var(--danger)">0</div></div>
+    </div>
+
+    <div class="card">
+      <div class="label">Stellar Testnet Identity & SEP-41 SAC</div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin-top: 10px;">
+        <div><span class="label">XLM SAC Contract:</span><div class="mono" id="sacId">—</div></div>
+        <div><span class="label">Sponsor (Gas Payer):</span><div class="mono" id="sponsorId">—</div><div id="sponsorBal" style="font-size:12px;color:var(--ok)"></div></div>
+        <div><span class="label">Treasury (Merchant):</span><div class="mono" id="treasuryId">—</div><div id="treasuryBal" style="font-size:12px;color:var(--ok)"></div></div>
+      </div>
+    </div>
+
+    <div class="section-title">MPP High-Frequency Sessions (SEP-41 approve → Ed25519 Vouchers → transfer_from)</div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Session ID</th><th>Status</th><th>Calls</th><th>Used / Cap (XLM)</th><th>Approve Tx</th><th>Settlement Tx</th></tr>
+        </thead>
+        <tbody id="sessionsBody"><tr><td colspan="6" style="color:var(--muted)">No sessions yet.</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Live Payment & Policy Guard Audit Ledger</div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Event</th><th>Protocol / Intent</th><th>Endpoint</th><th>Amount (XLM)</th><th>Latency</th><th>Stellar Testnet Proof</th></tr>
+        </thead>
+        <tbody id="auditBody"><tr><td colspan="6" style="color:var(--muted)">Waiting for agent requests...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    function shortHash(h) {
+      if (typeof h !== "string" || !h) return "—";
+      return h.length > 18 ? h.slice(0, 10) + "…" + h.slice(-6) : h;
+    }
+
+    function safeHttpsUrl(raw) {
+      if (typeof raw !== "string" || !raw.trim()) return "";
+      try {
+        const parsed = new URL(raw.trim());
+        return parsed.protocol === "https:" ? parsed.href : "";
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function createBadge(t) {
+      const span = document.createElement("span");
+      if (t === "POLICY_BLOCKED") {
+        span.className = "pill pill-block";
+        span.textContent = "BLOCKED";
+      } else if (t === "SESSION_VOUCHER") {
+        span.className = "pill pill-voucher";
+        span.textContent = "VOUCHER";
+      } else if (t === "SESSION_OPENED") {
+        span.className = "pill pill-open";
+        span.textContent = "OPENED";
+      } else {
+        span.className = "pill pill-ok";
+        span.textContent = "SETTLED";
+      }
+      return span;
+    }
+
+    function textCell(text, className) {
+      const td = document.createElement("td");
+      if (className) td.className = className;
+      td.textContent = String(text ?? "");
+      return td;
+    }
+
+    function linkCell(url, label) {
+      const td = document.createElement("td");
+      td.className = "mono";
+      const safe = safeHttpsUrl(url);
+      if (safe) {
+        const a = document.createElement("a");
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.href = safe;
+        a.textContent = label;
+        td.appendChild(a);
+      } else {
+        td.textContent = label || "—";
+      }
+      return td;
+    }
+
+    async function refresh() {
+      try {
+        const [st, au] = await Promise.all([
+          fetch("/api/status").then(r => r.json()),
+          fetch("/api/audit").then(r => r.json()),
+        ]);
+        document.getElementById("netBadge").textContent = st.network + " · Ledger #" + st.latestLedger;
+        document.getElementById("latestLedger").textContent = st.latestLedger;
+        document.getElementById("mSettled").textContent = st.metrics.onChainSettlements;
+        document.getElementById("mVouchers").textContent = st.metrics.offChainSessionVouchers;
+        document.getElementById("mBlocks").textContent = st.metrics.policyBlocks;
+        document.getElementById("sacId").textContent = st.sacContract;
+        document.getElementById("sponsorId").textContent = st.sponsor;
+        document.getElementById("sponsorBal").textContent = "Balance: " + st.sponsorBalanceXlm + " XLM";
+        document.getElementById("treasuryId").textContent = st.treasury;
+        document.getElementById("treasuryBal").textContent = "Balance: " + st.treasuryBalanceXlm + " XLM";
+
+        const sb = document.getElementById("sessionsBody");
+        if (Array.isArray(st.sessions) && st.sessions.length) {
+          const rows = st.sessions.map(s => {
+            const tr = document.createElement("tr");
+            tr.appendChild(textCell(s.sessionId, "mono"));
+
+            const badgeTd = document.createElement("td");
+            badgeTd.appendChild(createBadge(s.status === "SETTLED" ? "SESSION_SETTLED" : "SESSION_OPENED"));
+            tr.appendChild(badgeTd);
+
+            tr.appendChild(textCell(s.callsServed));
+            tr.appendChild(textCell(String(s.cumulativeXlm ?? "0") + " / " + String(s.capXlm ?? "0")));
+            tr.appendChild(linkCell(s.approveExplorerUrl, shortHash(s.approveTxHash)));
+            tr.appendChild(
+              s.settlementTxHash
+                ? linkCell(s.settlementExplorerUrl, shortHash(s.settlementTxHash))
+                : textCell("—", "mono")
+            );
+            return tr;
+          });
+          sb.replaceChildren(...rows);
+        }
+
+        const ab = document.getElementById("auditBody");
+        if (Array.isArray(au.events) && au.events.length) {
+          const rows = au.events.map(e => {
+            const tr = document.createElement("tr");
+
+            const badgeTd = document.createElement("td");
+            badgeTd.appendChild(createBadge(e.type));
+            tr.appendChild(badgeTd);
+
+            tr.appendChild(textCell(String(e.protocol ?? "") + " / " + String(e.intent ?? "")));
+            tr.appendChild(textCell(e.resource ?? "", "mono"));
+            tr.appendChild(textCell(e.amountXlm ?? "0.0"));
+            tr.appendChild(textCell(e.latencyMs ? e.latencyMs + " ms" : "—"));
+
+            if (e.txHash) {
+              tr.appendChild(linkCell(e.explorerUrl, shortHash(e.txHash) + " (L" + String(e.ledger ?? "") + ")"));
+            } else if (e.reason) {
+              tr.appendChild(textCell(String(e.rule ?? "") + ": " + String(e.reason), "mono"));
+            } else {
+              tr.appendChild(textCell("off-chain Ed25519 voucher #" + String(e.nonce ?? ""), "mono"));
+            }
+            return tr;
+          });
+          ab.replaceChildren(...rows);
+        }
+      } catch (err) {
+        document.getElementById("netBadge").textContent = "RPC refresh error";
+      }
+    }
+    refresh();
+    setInterval(refresh, 3000);
+  </script>
+</body>
+</html>
