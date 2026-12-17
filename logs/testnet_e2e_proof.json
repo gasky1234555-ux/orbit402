@@ -1,0 +1,120 @@
+{
+  "network": "stellar:testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "sacContract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "accounts": {
+    "sponsor": "GAZA4DA53UP3NZDVV56QLNUYC2KNT63PHXUX74PSBDK5RRM7VRVZHU3X",
+    "treasury": "GATGXNJDBMD632LAIKP6WBWE36HSLUVSX2AJEFFWAKAHMTIQRIGIXUQZ",
+    "agent": "GD7F3FGMWGR5PY3QMAACBJPY3BGH75PQ5KXZ43N5QSDCISI7HZ6AQ3SS"
+  },
+  "scenarios": {
+    "x402_gas_sponsored": {
+      "httpStatus": 200,
+      "receipt": {
+        "amountStroops": "2500000",
+        "amountXlm": "0.25",
+        "challengeId": "orb_9c8ee97d63b18e95b080c736",
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/1abe8161b55a6c6ede5a4cb03257488814d611d86c44a0e0be775e8f6d95700b",
+        "intent": "charge",
+        "latencyMs": 6287.62,
+        "ledger": 6299183,
+        "mode": "pull-sponsored",
+        "network": "stellar:testnet",
+        "payer": "GD7F3FGMWGR5PY3QMAACBJPY3BGH75PQ5KXZ43N5QSDCISI7HZ6AQ3SS",
+        "protocol": "x402",
+        "recipient": "GATGXNJDBMD632LAIKP6WBWE36HSLUVSX2AJEFFWAKAHMTIQRIGIXUQZ",
+        "sacContract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "sponsor": "GAZA4DA53UP3NZDVV56QLNUYC2KNT63PHXUX74PSBDK5RRM7VRVZHU3X",
+        "status": "settled",
+        "txHash": "1abe8161b55a6c6ede5a4cb03257488814d611d86c44a0e0be775e8f6d95700b"
+      },
+      "agentExactDebitStroops": 2500000,
+      "agentGasPaidStroops": 0
+    },
+    "mpp_charge_pull": {
+      "httpStatus": 200,
+      "receipt": {
+        "amountStroops": "1000000",
+        "amountXlm": "0.1",
+        "challengeId": "orb_874b020a2fafedf0eebda16a",
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/1d5ccffc5ed387b2207d19b41b57b2f1983bab7e155819f2067bdb019308d9b6",
+        "intent": "charge",
+        "latencyMs": 4525.51,
+        "ledger": 6299185,
+        "mode": "pull-sponsored",
+        "network": "stellar:testnet",
+        "payer": "GD7F3FGMWGR5PY3QMAACBJPY3BGH75PQ5KXZ43N5QSDCISI7HZ6AQ3SS",
+        "protocol": "mpp",
+        "recipient": "GATGXNJDBMD632LAIKP6WBWE36HSLUVSX2AJEFFWAKAHMTIQRIGIXUQZ",
+        "sacContract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "sponsor": "GAZA4DA53UP3NZDVV56QLNUYC2KNT63PHXUX74PSBDK5RRM7VRVZHU3X",
+        "status": "settled",
+        "txHash": "1d5ccffc5ed387b2207d19b41b57b2f1983bab7e155819f2067bdb019308d9b6"
+      }
+    },
+    "mpp_charge_push": {
+      "httpStatus": 200,
+      "receipt": {
+        "amountStroops": "2500000",
+        "amountXlm": "0.25",
+        "challengeId": "orb_31545cb21f0f693df155b3fd",
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/bf6ddd684bdcd805a5a69ed5d17887ded1fab040e0dd5df64ece3ed28d3ac491",
+        "intent": "charge",
+        "latencyMs": 943.46,
+        "ledger": 6299186,
+        "mode": "push",
+        "network": "stellar:testnet",
+        "payer": "GD7F3FGMWGR5PY3QMAACBJPY3BGH75PQ5KXZ43N5QSDCISI7HZ6AQ3SS",
+        "protocol": "mpp",
+        "recipient": "GATGXNJDBMD632LAIKP6WBWE36HSLUVSX2AJEFFWAKAHMTIQRIGIXUQZ",
+        "sacContract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "sponsor": "GD7F3FGMWGR5PY3QMAACBJPY3BGH75PQ5KXZ43N5QSDCISI7HZ6AQ3SS",
+        "status": "settled",
+        "txHash": "bf6ddd684bdcd805a5a69ed5d17887ded1fab040e0dd5df64ece3ed28d3ac491"
+      }
+    },
+    "mpp_session": {
+      "session": {
+        "sessionId": "sess_cd1d328657733458",
+        "agent": "GD7F3FGMWGR5PY3QMAACBJPY3BGH75PQ5KXZ43N5QSDCISI7HZ6AQ3SS",
+        "approveTxHash": "97be26728fd6c26ffbdf8471e9d549a09e5b9b654825ce669c97a791cc5c180a",
+        "approveExplorerUrl": "https://stellar.expert/explorer/testnet/tx/97be26728fd6c26ffbdf8471e9d549a09e5b9b654825ce669c97a791cc5c180a",
+        "approveLedger": 6299188,
+        "capStroops": 10000000,
+        "capXlm": "1.0",
+        "cumulativeStroops": 2500000,
+        "cumulativeXlm": "0.25",
+        "remainingStroops": 7500000,
+        "expiryLedger": 6299486,
+        "callsServed": 5,
+        "lastNonce": 5,
+        "status": "SETTLED",
+        "settlementTxHash": "2b90167161b756244bf760220cb4c0088943e768963c23695bebf8c880b11381",
+        "settlementExplorerUrl": "https://stellar.expert/explorer/testnet/tx/2b90167161b756244bf760220cb4c0088943e768963c23695bebf8c880b11381",
+        "settlementLedger": 6299190
+      },
+      "voucherRttMs": [
+        6.27,
+        5.18,
+        4.92,
+        5.24,
+        4.32
+      ],
+      "avgVoucherRttMs": 5.19,
+      "speedupVsOnChainPerCall": 1211.5
+    },
+    "policy_guard_block": {
+      "blocked": true,
+      "rule": "MAX_PER_REQUEST",
+      "reason": "Requested 50.0 XLM exceeds per-request cap 2.0 XLM",
+      "fundsSpentStroops": 0
+    }
+  },
+  "summary": {
+    "elapsedSeconds": 50.39,
+    "treasuryNetReceivedStroops": 8500000,
+    "treasuryNetReceivedXlm": "0.85",
+    "expectedTreasuryGainStroops": 8500000,
+    "exactMatch": true
+  }
+}

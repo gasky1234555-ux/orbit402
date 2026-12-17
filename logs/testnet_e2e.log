@@ -1,0 +1,44 @@
+========================================================================
+ORBIT402 — LIVE STELLAR TESTNET END-TO-END PROOF
+========================================================================
+XLM SAC  : CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC
+Agent    : GD7F3FGMWGR5PY3QMAACBJPY3BGH75PQ5KXZ43N5QSDCISI7HZ6AQ3SS (9996.195967 XLM)
+Treasury : GATGXNJDBMD632LAIKP6WBWE36HSLUVSX2AJEFFWAKAHMTIQRIGIXUQZ (10003.8 XLM)
+Sponsor  : GAZA4DA53UP3NZDVV56QLNUYC2KNT63PHXUX74PSBDK5RRM7VRVZHU3X (9999.9890428 XLM)
+
+[1/5] x402 Pull (Gas-Sponsored CAP-71-02 Soroban AuthEntry) -> GET /v1/oracle/ledger-intel (0.25 XLM)
+  HTTP 200 | tx=1abe8161b55a6c6ede5a4cb03257488814d611d86c44a0e0be775e8f6d95700b | ledger=6299183 | latency=6287.62 ms
+  Agent exact debit: 0.25 XLM (0.0 XLM gas paid by agent!)
+  Explorer: https://stellar.expert/explorer/testnet/tx/1abe8161b55a6c6ede5a4cb03257488814d611d86c44a0e0be775e8f6d95700b
+
+[2/5] MPP Charge Pull (WWW-Authenticate: Payment) -> POST /v1/tools/account-risk-check (0.10 XLM)
+  HTTP 200 | tx=1d5ccffc5ed387b2207d19b41b57b2f1983bab7e155819f2067bdb019308d9b6 | ledger=6299185 | latency=4525.51 ms
+  Explorer: https://stellar.expert/explorer/testnet/tx/1d5ccffc5ed387b2207d19b41b57b2f1983bab7e155819f2067bdb019308d9b6
+
+[3/5] MPP Charge Push (Agent-Broadcast + RPC Verification) -> GET /v1/oracle/ledger-intel (0.25 XLM)
+  HTTP 200 | tx=bf6ddd684bdcd805a5a69ed5d17887ded1fab040e0dd5df64ece3ed28d3ac491 | ledger=6299186 | latency=943.46 ms
+  Explorer: https://stellar.expert/explorer/testnet/tx/bf6ddd684bdcd805a5a69ed5d17887ded1fab040e0dd5df64ece3ed28d3ac491
+
+[4/5] MPP Session (On-chain SEP-41 approve -> 5x off-chain metered calls -> 1x transfer_from)
+  Session OPENED: sess_cd1d328657733458 | cap=1.0 XLM | approve_tx=97be26728fd6c26ffbdf8471e9d549a09e5b9b654825ce669c97a791cc5c180a (ledger=6299188)
+    Call #1: HTTP 200 | nonce=1 | cum=0.05 XLM | client_rtt=6.27 ms
+    Call #2: HTTP 200 | nonce=2 | cum=0.1 XLM | client_rtt=5.18 ms
+    Call #3: HTTP 200 | nonce=3 | cum=0.15 XLM | client_rtt=4.92 ms
+    Call #4: HTTP 200 | nonce=4 | cum=0.2 XLM | client_rtt=5.24 ms
+    Call #5: HTTP 200 | nonce=5 | cum=0.25 XLM | client_rtt=4.32 ms
+  Session SETTLED: 5 calls -> 1 on-chain transfer_from of 0.25 XLM (unused 0.75 XLM stayed in agent wallet!)
+  Settlement tx: 2b90167161b756244bf760220cb4c0088943e768963c23695bebf8c880b11381 (ledger=6299190)
+  Explorer: https://stellar.expert/explorer/testnet/tx/2b90167161b756244bf760220cb4c0088943e768963c23695bebf8c880b11381
+  Latency comparison: per-call on-chain=6287.62 ms vs session voucher avg=5.19 ms (~1211.5x faster!)
+
+[5/5] Policy Guard Firewall -> GET /v1/tools/expensive-trap (50.0 XLM trap vs 2.0 XLM cap)
+  BLOCKED locally before signing! Rule=MAX_PER_REQUEST | Requested 50.0 XLM exceeds per-request cap 2.0 XLM
+  Agent funds lost: 0.0 XLM
+
+========================================================================
+E2E COMPLETE in 50.39s | ALL 5 SCENARIOS PASSED ON LIVE STELLAR TESTNET
+Treasury net received : +0.85 XLM (exact expected: +0.85 XLM)
+Agent final balance   : 9995.3448285 XLM
+Sponsor final balance : 9999.9860412 XLM
+========================================================================
+Structured proof saved to: ../logs/testnet_e2e_proof.json

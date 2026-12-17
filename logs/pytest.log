@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/agy/work/stellar_hack/project/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/agy/work/stellar_hack/project
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+tests/test_gateway_mocked.py::test_full_dual_protocol_and_session_lifecycle PASSED [ 11%]
+tests/test_gateway_mocked.py::test_replay_attack_is_rejected_with_409 PASSED [ 22%]
+tests/test_gateway_mocked.py::test_session_voucher_bad_signature_and_expiry_rejected PASSED [ 33%]
+tests/test_gateway_mocked.py::test_dashboard_xss_hardening_and_client_block_validation PASSED [ 44%]
+tests/test_protocols_policy.py::test_stroops_conversion_exact PASSED     [ 55%]
+tests/test_protocols_policy.py::test_x402_and_mpp_header_roundtrip PASSED [ 66%]
+tests/test_protocols_policy.py::test_ed25519_session_voucher_tamper_resistance PASSED [ 77%]
+tests/test_protocols_policy.py::test_soroban_auth_entry_inspection_detects_tampering PASSED [ 88%]
+tests/test_protocols_policy.py::test_policy_guard_enforces_caps_and_allowlists PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/agy/work/stellar_hack/project/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 9 passed, 1 warning in 6.80s =========================
